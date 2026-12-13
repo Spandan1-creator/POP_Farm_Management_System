@@ -1,59 +1,88 @@
-print("==================================")
-print("     FARM MANAGEMENT SYSTEM")
-print("==================================")
-print("Welcome to the application!!")
 
-print("\n1. Add Crop")
-print("2. View Crops")
-print("3. Add Livestock")
-print("4. View Livestock")
-print("5. Manage Inventory")
-print("6. View Dashboard")
-print("7. Exit")
+# CREATING CROP CLASS
+class Crop:
+    def __init__(self, name, category, area):
+        self.name = name
+        self.category = category
+        self.area = area
 
-choice = input("\nEnter your choice (1-7): ")
+    def display_info(self):
+        print(f"Crop Name: {self.name}")
+        print(f"Category: {self.category}")
+        print(f"Area: {self.area} acres")
 
-print("\nYou selected option:", choice)
+# CREATING LIST
+crops = []
 
-choice = input("\nEnter your choice (1-7): ")
 
-if choice == '1':
-    print("\nYou selected option 1: Add Crop")
-    # Code to add crop goes here
+# CROP FUNCTION ADDED
+def add_crop():
 
-elif choice == '2':
-    print("\nYou selected option 2: View Crops")
-    # Code to view crops goes here
+    print("\nAdd Crop")
 
-elif choice == '3':
-    print("\nYou selected option 3: Add Livestock")
-    # Code to add livestock goes here
+    name = input("Enter crop name: ")
+    category = input("Enter crop category: ")
+    area = float(input("Enter crop area (in acres): "))
 
-elif choice == '4':
-    print("\nYou selected option 4: View Livestock")
-    # Code to view livestock goes here
+    crop = Crop(name, category, area)
 
-elif choice == '5':
-    print("\nYou selected option 5: Manage Inventory")
-    # Code to manage inventory goes here
+    crops.append(crop)
 
-elif choice == '6':
-    print("\nYou selected option 6: View Dashboard")
-    # Code to view dashboard goes here
+    print("\nCrop added successfully!")
 
-elif choice == '7':
-    print("\nYou selected option 7: Exit")
-    # Code to exit the application goes here
 
-else:
-    print("\nInvalid choice!")
+#VIEWING CROP FUNCTION
+def view_crops():
 
+    print("\n---VIEW CROPS---")
+
+    if not crops:
+        print("No crops found!")
+
+    else:
+        for crop in crops:
+            crop.display_info()
+            print("--------------------")
+
+# MAIN MENU
 
 while True:
-    print("Farm Management System ")
 
-    choice = input("Enter your choice (1-7): ")
+    print("==================================")
+    print("     FARM MANAGEMENT SYSTEM")
+    print("==================================")
+    print("Welcome to the application!!")
 
-    if choice == "7":
-        print("Exiting the application...")
-        break
+    print("\n1. Add Crop")
+    print("2. View Crops")
+    print("3. Add Livestock")
+    print("4. View Livestock")
+    print("5. Manage Inventory")
+    print("6. View Dashboard")
+    print("7. Exit")
+
+    choice = input("\nEnter your choice (1-7): ")
+
+    if choice == '1':
+        add_crop()
+
+    elif choice == '2':
+        view_crops()
+
+    elif choice == '3':
+        print("Livestock management coming soon!")
+
+    elif choice == '4':
+        print("Livestock viewing coming soon!")
+
+    elif choice == '5':
+        print("Inventory management coming soon!")
+
+    elif choice == '6':
+        print("Dashboard coming soon!")
+
+    elif choice == '7':
+        print("Thank you for using Farm Management System")
+
+    else:
+        print("\nInvalid choice!")
