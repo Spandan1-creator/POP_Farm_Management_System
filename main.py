@@ -1,4 +1,12 @@
 
+import json
+from pathlib import Path
+
+
+FILE_NAME = "farm_data.json"
+
+CROP_CATEGORIES = ["Cereal", "Vegetable", "Fruit", "Other"]
+
 # CREATING CROP CLASS
 class Crop:
     def __init__(self, name, category, area):
@@ -25,7 +33,7 @@ class Livestock:
         print(f"Quantity: {self.quantity}")
 
 
-# CREATING LIST
+# DATA STRUCTURES
 
 crops = []
 crop_names = set()
@@ -34,6 +42,79 @@ livestock = []
 
 inventory = {}
 
+
+# SAVE DATA FUNCTION
+
+def save_data():
+    data = {
+        "crops": [
+            {
+                "name": crop.name,
+                "category": crop.category,
+                "area": crop.area
+            }
+            for crop in crops
+        ],
+        "livestock": [
+            {
+                "animal_type": animal.animal_type,
+                "quantity": animal.quantity
+            }
+            for animal in livestock
+        ],
+        "inventory": inventory
+    }
+
+    try:
+        with open(FILE_NAME, "w") as f:
+            json.dump(data, f)
+
+        print("Data saved successfully!")
+
+    except OSError:
+        print("Error saving data: ")
+
+
+# LOAD DATA FUNCTION
+
+def load_data():
+
+    global crops, crop_names, livestock, inventory
+
+    try:
+        with open(FILE_NAME, "r") as file:
+            data = json.load(file)
+
+        crops = []
+        crop_names = set()
+        livestock = []
+        inventory = data.get("inventory", {})
+
+        for item in data.get("crops", []):
+
+            crop = Crop(
+                item["name"],
+                item["category"],
+                item["area"]
+            )
+            crops.append(crop)
+            crop_names.add(item["name"].lower())
+
+        for item in data.get("livestock", []):
+            animal = Livestock(
+                item["animal_type"],
+                item["quantity"]
+            )
+
+            livestock.append(animal)
+
+        print("Data loaded successfully!")
+
+    except FileNotFoundError:
+        print("Data file not found. Starting with empty data.")
+
+    except json.JSONDecodeError:
+        print("Error decoding JSON data. Starting with empty data.")
 
 
 # CROP FUNCTION ADDED
@@ -77,13 +158,24 @@ def view_crops():
 def add_livestock():
     print("\n---- ADD LIVESTOCK ----")
 
-    animal_type = input("Enter animal type:")
-    quantity = int(input("Enter quantity:"))
+    animal_type = input("Enter animal type:").strip()
+
+    try:
+        quantity = int(input("Enter quantity:"))
+
+        if quantity <=0:
+            print("Quantity must be greater than zero!")
+            return
+
+    except ValueError:
+        print("Invalid quantity1")
+        return
 
     animal = Livestock(animal_type, quantity)
 
     livestock.append(animal)
 
+    save_data()
     print("\nLivestock added successfully!")
 
 # VIEWING LIVESTOCK
@@ -106,8 +198,22 @@ def manage_inventory():
     print("\n---MANAGE INVENTORY---")
 
     item = input("Enter item name: ").strip().title()
-    quantity = int(input("Enter quantity:"))
 
+    if not item:
+        print("Item name cannot be empty!")
+        return
+
+    try:
+        quantity = int(input("Enter quantity:"))
+
+        if quantity <= 0:
+            print("Quantity must be greater than zero")
+            return
+
+    except ValueError:
+        print("Invalid quantity!")
+        return 
+    
     if item in inventory:
         inventory[item] += quantity
     else:
@@ -132,11 +238,22 @@ def view_inventory():
 # DASHBOARD
 
 def view_dashboard():
+
     print("\n--- FARM DASHBOARD ---")
+
+    total_animals = sum(
+        animal.quantity for animal in livestock
+    )
 
     print("Total Crop Records:", len(crops))
     print("Total Livestock Records:", len(livestock))
+    print("Total Animals:", total_animals)
     print("Total Inventory Items:", len(inventory))
+
+
+#LOAD SAVED DATA 
+
+load_data()
 
 # MAIN MENU
 
@@ -178,6 +295,6 @@ while True:
     elif choice == '7':
         print("Thank you for using Farm Management System!!")
         break 
-    
+
     else:
         print("\nInvalid choice!")

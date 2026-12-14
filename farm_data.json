@@ -1,0 +1,16 @@
+{"crops": [
+    {
+        "name": "Rice ", "category": "Cereal", "area": 5.0
+    }
+        ],
+"livestock": [
+    {
+        "animal_type": "Cattle", "quantity": 10
+    }
+        ], 
+    "inventory": [
+    {
+
+    }
+        ]
+}
