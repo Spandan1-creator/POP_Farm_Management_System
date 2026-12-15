@@ -328,8 +328,7 @@ def add_sale():
     save_data()
 
     print("Sales recorded successfully!")
-    print("Total Amount: Rs. sale.total")
-
+    print(f"Total Amount: Rs.{sale.total}")
 
 
 def view_sales():
@@ -388,7 +387,7 @@ while True:
     print("9. View Dashboard")
     print("10. Exit")
 
-    choice = input("\nEnter your choice (1-7): ")
+    choice = input("\nEnter your choice (1-10): ")
 
     if choice == '1':
         add_crop()
