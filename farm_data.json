@@ -1,16 +1,1 @@
-{"crops": [
-    {
-        "name": "Rice ", "category": "Cereal", "area": 5.0
-    }
-        ],
-"livestock": [
-    {
-        "animal_type": "Cattle", "quantity": 10
-    }
-        ], 
-    "inventory": [
-    {
-
-    }
-        ]
-}
+{"crops": [{"name": "Rice ", "category": "Cereal", "area": 5.0}], "livestock": [{"animal_type": "Cattle", "quantity": 10}], "inventory": [{}], "sales": [{"product": "Rice", "quantity": 10.0, "price": 100.0}]}

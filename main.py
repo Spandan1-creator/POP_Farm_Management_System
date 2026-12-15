@@ -7,7 +7,7 @@ FILE_NAME = "farm_data.json"
 
 CROP_CATEGORIES = ["Cereal", "Vegetable", "Fruit", "Other"]
 
-# CREATING CROP CLASS
+# CROP CLASS
 class Crop:
     def __init__(self, name, category, area):
         self.name = name
@@ -21,7 +21,7 @@ class Crop:
 
 
 
-# CREATING LIVESTOK CLASS
+# LIVESTOK CLASS
 class Livestock:
     def __init__(self, animal_type, quantity):
         self.animal_type = animal_type
@@ -33,6 +33,23 @@ class Livestock:
         print(f"Quantity: {self.quantity}")
 
 
+#SALE CLASS
+class Sale:
+
+    def __init__(self, product, quantity, price):
+        self.product = product
+        self.quantity = quantity
+        self.price = price
+        self.total = quantity * price
+
+    def display_info(self):
+        print("Product:", self.product)
+        print("Quantity:", self.quantity)
+        print("Price per unit: Rs.", self.price)
+        print("Total: Rs.", self.total)
+
+
+
 # DATA STRUCTURES
 
 crops = []
@@ -41,6 +58,8 @@ crop_names = set()
 livestock = []
 
 inventory = {}
+
+sales = []
 
 
 # SAVE DATA FUNCTION
@@ -55,6 +74,7 @@ def save_data():
             }
             for crop in crops
         ],
+
         "livestock": [
             {
                 "animal_type": animal.animal_type,
@@ -62,7 +82,17 @@ def save_data():
             }
             for animal in livestock
         ],
-        "inventory": inventory
+
+        "inventory": inventory,
+        
+        "sales": [
+                    {
+                        "product": sale.product,
+                        "quantity": sale.quantity,
+                        "price": sale.price
+                    }
+                    for sale in sales
+                ],
     }
 
     try:
@@ -79,7 +109,7 @@ def save_data():
 
 def load_data():
 
-    global crops, crop_names, livestock, inventory
+    global crops, crop_names, livestock, inventory, sales
 
     try:
         with open(FILE_NAME, "r") as file:
@@ -88,6 +118,7 @@ def load_data():
         crops = []
         crop_names = set()
         livestock = []
+        sales = []
         inventory = data.get("inventory", {})
 
         for item in data.get("crops", []):
@@ -108,6 +139,16 @@ def load_data():
 
             livestock.append(animal)
 
+        for item in data.get("sales", []):
+                sale = Sale(
+                    item["product"],
+                    item["quantity"],
+                    item["price"],
+            )
+        
+                sales.append(sale)
+        
+
         print("Data loaded successfully!")
 
     except FileNotFoundError:
@@ -124,18 +165,38 @@ def add_crop():
 
     name = input("Enter crop name: ")
 
+    if not name:
+            print("Crop name cannot be empty!")
+            return
+    
     if name.lower() in crop_names:
         print("Crop with this name already exists!")
         return
 
-    category = input("Enter crop category: ")
-    area = float(input("Enter crop area (in acres): "))
+    category = input("Enter crop category: ").strip().title()
 
+    if category not in CROP_CATEGORIES:
+        print("Invalid crop category!")
+        return
+
+    try:
+        area = float(input("Enter crop area (in acres): "))
+
+        if area <=0:
+            print("Area must be gerater than zero!")
+            return
+
+    except ValueError:
+        print("Invalid area! Enter a number")
+        return
+    
     crop = Crop(name, category, area)
     
 
     crops.append(crop)
     crop_names.add(name.lower())
+
+    save_data()
 
     print("\nCrop added successfully!")
 
@@ -159,6 +220,10 @@ def add_livestock():
     print("\n---- ADD LIVESTOCK ----")
 
     animal_type = input("Enter animal type:").strip()
+
+    if not animal_type:
+        print("Animal type cannot be empty!")
+        return
 
     try:
         quantity = int(input("Enter quantity:"))
@@ -235,6 +300,48 @@ def view_inventory():
             print(item, ":", quantity)
 
 
+def add_sale():
+    print("\n --- ADD SALE ---")
+
+    product = input("Enter product name:")
+
+    if not product:
+        print("Item name cannot be empty!")
+        return
+
+    try:
+        quantity = float(input("Enter quantities sold:"))
+        price = float(input("Enter price per unit:"))
+
+        if quantity<= 0 or price<= 0:
+            print("Quantity and price must be greater than zero!")
+            return
+        
+    except ValueError:
+        print("Invalid input! Enter numbers only.")
+        return
+
+    sale = Sale(product, quantity, price)
+
+    sales.append(sale)
+
+    save_data()
+
+    print("Sales recorded successfully!")
+    print("Total Amount: Rs. sale.total")
+
+
+
+def view_sales():
+    print("\n---VIEW SALES---")
+
+    if not sales:
+        print("No sales records found!")
+
+    else:
+        for sale in sales:
+            sale.display_info()
+            print("---------------")
 # DASHBOARD
 
 def view_dashboard():
@@ -245,10 +352,16 @@ def view_dashboard():
         animal.quantity for animal in livestock
     )
 
+    total_revenue = sum(
+        sale.total for sale in sales
+    )
+
     print("Total Crop Records:", len(crops))
     print("Total Livestock Records:", len(livestock))
     print("Total Animals:", total_animals)
     print("Total Inventory Items:", len(inventory))
+    print("Total Sales Records:", len(sales))
+    print("Total Revenue: Rs.", total_revenue)
 
 
 #LOAD SAVED DATA 
@@ -269,8 +382,11 @@ while True:
     print("3. Add Livestock")
     print("4. View Livestock")
     print("5. Manage Inventory")
-    print("6. View Dashboard")
-    print("7. Exit")
+    print("6. View Inventory")
+    print("7. Add Sales")
+    print("8. View Sales")
+    print("9. View Dashboard")
+    print("10. Exit")
 
     choice = input("\nEnter your choice (1-7): ")
 
@@ -290,9 +406,18 @@ while True:
         manage_inventory()
 
     elif choice == '6':
-        view_dashboard()
+        view_inventory()
 
     elif choice == '7':
+        add_sale()
+
+    elif choice == '8':
+            view_sales()
+
+    elif choice == '9':
+        view_dashboard()
+
+    elif choice == '10':
         print("Thank you for using Farm Management System!!")
         break 
 
