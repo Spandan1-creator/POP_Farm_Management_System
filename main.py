@@ -115,39 +115,49 @@ def load_data():
         with open(FILE_NAME, "r") as file:
             data = json.load(file)
 
-        crops = []
-        crop_names = set()
-        livestock = []
-        sales = []
-        inventory = data.get("inventory", {})
+        # CHECK MAIN DATA STRUCTURE
+        if not isinstance(data, dict):
+            raise ValueError("Invalid data format")
+
+        # LOAD CROPS
+        loaded_crops = []
+        loaded_names = set()
 
         for item in data.get("crops", []):
-
             crop = Crop(
                 item["name"],
                 item["category"],
                 item["area"]
             )
-            crops.append(crop)
-            crop_names.add(item["name"].lower())
+            loaded_crops.append(crop)
+            loaded_names.add(crop.name.lower())
+
+        # LOAD LIVESTOCK
+        loaded_livestock = []
 
         for item in data.get("livestock", []):
             animal = Livestock(
                 item["animal_type"],
                 item["quantity"]
             )
+            loaded_livestock.append(animal)
 
-            livestock.append(animal)
+        # LOAD SALES
+        loaded_sales = []
 
         for item in data.get("sales", []):
-                sale = Sale(
-                    item["product"],
-                    item["quantity"],
-                    item["price"],
+            sale = Sale(
+                item["product"],
+                item["quantity"],
+                item["price"]
             )
-        
-                sales.append(sale)
-        
+            loaded_sales.append(sale)
+
+        crops = loaded_crops
+        crop_names = loaded_names
+        livestock = loaded_livestock
+        sales = loaded_sales
+        inventory = data.get("inventory", {})
 
         print("Data loaded successfully!")
 
@@ -341,6 +351,8 @@ def view_sales():
         for sale in sales:
             sale.display_info()
             print("---------------")
+
+
 # DASHBOARD
 
 def view_dashboard():
