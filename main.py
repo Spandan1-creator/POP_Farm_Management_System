@@ -1,4 +1,4 @@
-
+import os
 import json
 from pathlib import Path
 
@@ -357,8 +357,6 @@ def view_sales():
 
 def view_dashboard():
 
-    print("\n--- FARM DASHBOARD ---")
-
     total_animals = sum(
         animal.quantity for animal in livestock
     )
@@ -367,39 +365,83 @@ def view_dashboard():
         sale.total for sale in sales
     )
 
-    print("Total Crop Records:", len(crops))
-    print("Total Livestock Records:", len(livestock))
-    print("Total Animals:", total_animals)
-    print("Total Inventory Items:", len(inventory))
-    print("Total Sales Records:", len(sales))
-    print("Total Revenue: Rs.", total_revenue)
+    print("\n" + "=" * 45)
+    print("         FARM DASHBOARD")
+    print("=" * 45)
 
+    print("\n FARM STATISCTICS")
+    print("- * 45")
 
-#LOAD SAVED DATA 
+    print("Total Crop Records:  ", len(crops))
+    print("Total Livestock Records: ", len(livestock))
+    print("Total Animals:   ", total_animals)
+    print("Total Inventory Items:   ", len(inventory))
+    print("Total Sales Records: ", len(sales))
+    print("Total Revenue:   Rs.", total_revenue)
 
-load_data()
+    print("\n  FINANCIAL SUMMARY")
+    print("-" * 45)
 
-# MAIN MENU
+    print(f"  Total Revenue            : Rs. {total_revenue:,.2f}")
 
-while True:
+    print("=" * 45)
+
+#DISPLAY FUNCTIONS
+
+def clear_screen():
+    os.system("cls")
+
+def show_header():
+
+    print("=" * 45)
+    print("      FARM MANAGEMENT SYSTEM")
+    print("      Smart Farming Made Simple")
+    print("=" * 45)
+
+def show_menu():
 
     print("==================================")
     print("     FARM MANAGEMENT SYSTEM")
     print("==================================")
     print("Welcome to the application!!")
+    
+    print("\n-------------MAIN MENU-------------")
 
+    print("\n FARM MANAGEMENT")
     print("\n1. Add Crop")
     print("2. View Crops")
     print("3. Add Livestock")
     print("4. View Livestock")
+
+    print("\n INVENTORY & SALES")
     print("5. Manage Inventory")
     print("6. View Inventory")
     print("7. Add Sales")
     print("8. View Sales")
-    print("9. View Dashboard")
-    print("10. Exit")
 
-    choice = input("\nEnter your choice (1-10): ")
+    print("\n REPORTS")
+    print("9. View Dashboard")
+
+    print("\n 10. Exit")
+
+    print("-" * 45)
+    
+
+#LOAD SAVED DATA 
+
+load_data()
+
+#MAIN MENU
+
+while True:
+
+    clear_screen()
+
+    show_header()
+    show_menu
+    
+
+    choice = input("\nEnter your choice (1-10): ").strip()
 
     if choice == '1':
         add_crop()
@@ -430,7 +472,11 @@ while True:
 
     elif choice == '10':
         print("Thank you for using Farm Management System!!")
+
+        save_data()
         break 
 
     else:
         print("\nInvalid choice!")
+
+    print("\n Press Enter to return to main menu...")
