@@ -30,8 +30,6 @@ class Livestock:
     def display_info(self):
         print(f"Livestock Type: {self.animal_type}")
         print(f"Quantity: {self.quantity}")
-        print(f"Quantity: {self.quantity}")
-
 
 #SALE CLASS
 class Sale:
@@ -294,8 +292,9 @@ def manage_inventory():
     else:
         inventory[item] = quantity
 
-        print("Inventory updated successfully!")
-
+    save_data()
+    print("Inventory updated successfully!")
+    print(item, ":", inventory[item])
 
 # VIEWING INVENTORY
 
@@ -313,7 +312,7 @@ def view_inventory():
 def add_sale():
     print("\n --- ADD SALE ---")
 
-    product = input("Enter product name:")
+    product = input("Enter product name:").strip()
 
     if not product:
         print("Item name cannot be empty!")
@@ -369,7 +368,7 @@ def view_dashboard():
     print("         FARM DASHBOARD")
     print("=" * 45)
 
-    print("\n FARM STATISCTICS")
+    print("\n FARM STATISTICS")
     print("- * 45")
 
     print("Total Crop Records:  ", len(crops))
@@ -377,7 +376,6 @@ def view_dashboard():
     print("Total Animals:   ", total_animals)
     print("Total Inventory Items:   ", len(inventory))
     print("Total Sales Records: ", len(sales))
-    print("Total Revenue:   Rs.", total_revenue)
 
     print("\n  FINANCIAL SUMMARY")
     print("-" * 45)
@@ -400,10 +398,9 @@ def show_header():
 
 def show_menu():
 
-    print("==================================")
-    print("     FARM MANAGEMENT SYSTEM")
-    print("==================================")
-    print("Welcome to the application!!")
+    print("\n" + "=" * 45)
+    print("         MAIN MENU")
+    print("=" * 45)
     
     print("\n-------------MAIN MENU-------------")
 
@@ -435,10 +432,8 @@ load_data()
 
 while True:
 
-    clear_screen()
-
     show_header()
-    show_menu
+    show_menu()
     
 
     choice = input("\nEnter your choice (1-10): ").strip()
