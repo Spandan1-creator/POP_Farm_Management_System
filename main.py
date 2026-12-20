@@ -2,51 +2,14 @@ import os
 import json
 from pathlib import Path
 
+from crop import Crop
+from livestock import Livestock
+from sale import Sale
+
 
 FILE_NAME = "farm_data.json"
 
 CROP_CATEGORIES = ["Cereal", "Vegetable", "Fruit", "Other"]
-
-# CROP CLASS
-class Crop:
-    def __init__(self, name, category, area):
-        self.name = name
-        self.category = category
-        self.area = area
-
-    def display_info(self):
-        print(f"Crop Name: {self.name}")
-        print(f"Category: {self.category}")
-        print(f"Area: {self.area} acres")
-
-
-
-# LIVESTOK CLASS
-class Livestock:
-    def __init__(self, animal_type, quantity):
-        self.animal_type = animal_type
-        self.quantity = quantity
-
-    def display_info(self):
-        print(f"Livestock Type: {self.animal_type}")
-        print(f"Quantity: {self.quantity}")
-
-#SALE CLASS
-class Sale:
-
-    def __init__(self, product, quantity, price):
-        self.product = product
-        self.quantity = quantity
-        self.price = price
-        self.total = quantity * price
-
-    def display_info(self):
-        print("Product:", self.product)
-        print("Quantity:", self.quantity)
-        print("Price per unit: Rs.", self.price)
-        print("Total: Rs.", self.total)
-
-
 
 # DATA STRUCTURES
 
@@ -61,7 +24,6 @@ sales = []
 
 
 # SAVE DATA FUNCTION
-
 def save_data():
     data = {
         "crops": [
@@ -104,7 +66,6 @@ def save_data():
 
 
 # LOAD DATA FUNCTION
-
 def load_data():
 
     global crops, crop_names, livestock, inventory, sales
@@ -222,8 +183,8 @@ def view_crops():
             crop.display_info()
             print("--------------------")
 
-# ADDING LIVESTOCK
 
+# ADDING LIVESTOCK
 def add_livestock():
     print("\n---- ADD LIVESTOCK ----")
 
@@ -251,8 +212,8 @@ def add_livestock():
     save_data()
     print("\nLivestock added successfully!")
 
-# VIEWING LIVESTOCK
 
+# VIEWING LIVESTOCK
 def view_livestock():
     print("\n---VIEW LIVESTOCK---")
 
@@ -266,7 +227,6 @@ def view_livestock():
 
 
 #MANAGING INVENTORY
-
 def manage_inventory():
     print("\n---MANAGE INVENTORY---")
 
@@ -296,8 +256,8 @@ def manage_inventory():
     print("Inventory updated successfully!")
     print(item, ":", inventory[item])
 
-# VIEWING INVENTORY
 
+# VIEWING INVENTORY
 def view_inventory():
     print("\n---VIEW INVENTORY---")
 
@@ -353,7 +313,6 @@ def view_sales():
 
 
 # DASHBOARD
-
 def view_dashboard():
 
     total_animals = sum(
@@ -384,8 +343,8 @@ def view_dashboard():
 
     print("=" * 45)
 
-#DISPLAY FUNCTIONS
 
+#DISPLAY FUNCTIONS
 def clear_screen():
     os.system("cls")
 
@@ -397,10 +356,6 @@ def show_header():
     print("=" * 45)
 
 def show_menu():
-
-    print("\n" + "=" * 45)
-    print("         MAIN MENU")
-    print("=" * 45)
     
     print("\n-------------MAIN MENU-------------")
 
