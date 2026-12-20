@@ -4,7 +4,7 @@ from pathlib import Path
 
 from crop import Crop
 from livestock import Livestock
-from sale import Sale
+from sale import Sale 
 
 
 FILE_NAME = "farm_data.json"
