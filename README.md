@@ -12,7 +12,7 @@ It allows users to manage crops, livestock , inventory and sales through a simpl
 - Sales Management 
 - Farm Dashboard
 - JSON Data Storage
-- Input Validation
+- Input Validation 
 - Exception Handling
 
 ## Technologies Used
@@ -41,7 +41,6 @@ It allows users to manage crops, livestock , inventory and sales through a simpl
 3. Open the project folder in VS Code
 4. Open the terminal
 5. Run :
-
     python main.py
 
 ## Developer

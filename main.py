@@ -170,7 +170,7 @@ def add_crop():
     print("\nCrop added successfully!")
 
 
-#VIEWING CROP FUNCTION
+# VIEWING CROP FUNCTION
 def view_crops():
 
     print("\n---VIEW CROPS---")
@@ -226,7 +226,7 @@ def view_livestock():
             print("--------------------")
 
 
-#MANAGING INVENTORY
+# MANAGING INVENTORY
 def manage_inventory():
     print("\n---MANAGE INVENTORY---")
 
@@ -344,7 +344,7 @@ def view_dashboard():
     print("=" * 45)
 
 
-#DISPLAY FUNCTIONS
+# DISPLAY FUNCTIONS
 def clear_screen():
     os.system("cls")
 
@@ -379,11 +379,11 @@ def show_menu():
     print("-" * 45)
     
 
-#LOAD SAVED DATA 
+# LOAD SAVED DATA 
 
 load_data()
 
-#MAIN MENU
+# MAIN MENU
 
 while True:
 
