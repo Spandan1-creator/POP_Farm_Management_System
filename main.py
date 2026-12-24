@@ -4,7 +4,18 @@ from pathlib import Path
 
 from crop import Crop
 from livestock import Livestock
-from sale import Sale 
+from sale import Sale
+from ui import (
+    show_header,
+    show_menu,
+    show_section,
+    success_message, 
+    error_message,
+    pause,
+    get_non_empty,
+    get_positive_float,
+    get_positive_integer
+)
 
 
 FILE_NAME = "farm_data.json"
@@ -394,24 +405,28 @@ while True:
     choice = input("\nEnter your choice (1-10): ").strip()
 
     if choice == '1':
+        show_section("Crop Management")
         add_crop()
 
-    elif choice == '2':
+    elif choice == '2':        
         view_crops()
 
     elif choice == '3':
+        show_section("Livestock Management")
         add_livestock()
 
     elif choice == '4':
         view_livestock()
 
     elif choice == '5':
+        show_section("Inventory Management")
         manage_inventory()
 
     elif choice == '6':
         view_inventory()
 
     elif choice == '7':
+        show_section("Sales Managament")
         add_sale()
 
     elif choice == '8':
@@ -429,4 +444,4 @@ while True:
     else:
         print("\nInvalid choice!")
 
-    print("\n Press Enter to return to main menu...")
+    pause()

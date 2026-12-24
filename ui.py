@@ -1,0 +1,96 @@
+
+# UI FUNCTIONS
+
+def show_header():
+
+    print("\n" + "=" * 50)
+    print("         FARM MANAGEMENT SYSTEM")
+    print("         Smart Farming Made Simple")
+    print("=" * 50)
+
+def show_menu():
+    
+    print("\n-------------MAIN MENU-------------")
+
+    print("\n FARM MANAGEMENT")
+    print("\n1. Add Crop")
+    print("2. View Crops")
+    print("3. Add Livestock")
+    print("4. View Livestock")
+
+    print("\n INVENTORY & SALES")
+    print("5. Manage Inventory")
+    print("6. View Inventory")
+    print("7. Add Sales")
+    print("8. View Sales")
+
+    print("\n REPORTS")
+    print("9. View Dashboard")
+
+    print("10. Exit")
+
+    print("=" * 50)
+
+
+def show_section(title):
+    
+    print("\n" + "=" * 50)
+    print(f" {title.upper()}")
+    print("=" * 50)
+
+def success_message(message):
+
+    print("\n[SUCCESS] "+ message)
+
+
+def error_message(message):
+
+    print("\n[ERROR] "+ message)
+
+def pause():
+    input("\nPress Enter to return to main menu...")
+
+def get_non_empty(prompt):
+
+    while True:
+
+        value = input(prompt).strip()
+
+        if value :
+            return value
+
+        error_message("This field cannot be empty! ")
+
+
+def get_positive_float(prompt):
+
+     while True:
+         
+        try:
+             value = float(input(prompt))
+
+             if value > 0:
+                 return value
+
+             error_message("Enter a number greater than zero! ")
+
+        except ValueError:
+
+            error_message("Please enter a valid number! ")
+
+
+def get_positive_integer(prompt):
+
+     while True:
+         
+        try:
+             value = int(input(prompt))
+
+             if value > 0:
+                 return value
+
+             error_message("Enter a number greater than zero! ")
+
+        except ValueError:
+
+            error_message("Please enter a valid whole number! ")
