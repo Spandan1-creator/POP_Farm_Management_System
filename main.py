@@ -184,15 +184,23 @@ def add_crop():
 # VIEWING CROP FUNCTION
 def view_crops():
 
-    print("\n---VIEW CROPS---")
+    show_section("Crop Records")
 
-    if not crops:
-        print("No crops found!")
+    rows = []
 
-    else:
-        for crop in crops:
-            crop.display_info()
-            print("--------------------")
+    for crop in crops:
+        rows.append([
+            crop.name, crop.category,
+            f"{crop.area:.2f} acres"
+        ])
+
+    def show_table(arg1, rows):
+        ...
+
+    show_table(
+        ["Crop Name", "Category", "Area"],
+        rows
+    )
 
 
 # ADDING LIVESTOCK
@@ -226,15 +234,24 @@ def add_livestock():
 
 # VIEWING LIVESTOCK
 def view_livestock():
-    print("\n---VIEW LIVESTOCK---")
 
-    if not livestock:
-        print("No livestock found!")
+    show_section("Livestock Records")
 
-    else:
-        for animal in livestock:
-            animal.display_info()
-            print("--------------------")
+    rows = []
+
+    for animal in livestock:
+        rows.append([
+            animal.animal_type, 
+            animal.quantity,
+        ])
+
+    def show_table(arg1, rows):
+        ...
+
+    show_table(
+        ["Animal Type", "Quantity"],
+        rows
+    )
 
 
 # MANAGING INVENTORY
@@ -270,14 +287,23 @@ def manage_inventory():
 
 # VIEWING INVENTORY
 def view_inventory():
-    print("\n---VIEW INVENTORY---")
 
-    if not inventory:
-        print("No inventory found!")
+    show_section("Inventory Records")
 
-    else:
-        for item, quantity in inventory.items():
-            print(item, ":", quantity)
+    rows = []
+
+    for item, quantity in inventory.items():
+
+        rows.append([item. quantity
+        ])
+
+    def show_table(arg1, rows):
+        ...
+
+    show_table(
+        ["Item Name", "Quantity"],
+        rows
+    )
 
 
 def add_sale():
@@ -312,16 +338,25 @@ def add_sale():
 
 
 def view_sales():
-    print("\n---VIEW SALES---")
 
-    if not sales:
-        print("No sales records found!")
+    show_section("Sales Records")
 
-    else:
-        for sale in sales:
-            sale.display_info()
-            print("---------------")
+    rows = []
 
+    for sale in sales:
+        rows.append([
+            sale.product, sale.quantity,
+            f"Rs. {sale.price:.2f}"
+            f"Rs. {sale.total:.2f}"
+        ])
+
+    def show_table(arg1, rows):
+        ...
+
+    show_table(
+        ["Product", "Quantity", "Unit Price", "Total"],
+        rows
+    )
 
 # DASHBOARD
 def view_dashboard():
