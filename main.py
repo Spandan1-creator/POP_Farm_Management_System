@@ -69,7 +69,7 @@ def save_data():
 
     try:
         with open(FILE_NAME, "w") as f:
-            json.dump(data, f)
+            json.dump(data, f, indent=4)
 
         print("Data saved successfully!")
 
