@@ -14,7 +14,8 @@ from ui import (
     pause,
     get_non_empty,
     get_positive_float,
-    get_positive_integer
+    get_positive_integer,
+    show_table
 )
 
 
@@ -194,9 +195,6 @@ def view_crops():
             f"{crop.area:.2f} acres"
         ])
 
-    def show_table(arg1, rows):
-        ...
-
     show_table(
         ["Crop Name", "Category", "Area"],
         rows
@@ -245,9 +243,6 @@ def view_livestock():
             animal.quantity,
         ])
 
-    def show_table(arg1, rows):
-        ...
-
     show_table(
         ["Animal Type", "Quantity"],
         rows
@@ -294,18 +289,14 @@ def view_inventory():
 
     for item, quantity in inventory.items():
 
-        rows.append([item. quantity
-        ])
-
-    def show_table(arg1, rows):
-        ...
+        rows.append([item, quantity])
 
     show_table(
         ["Item Name", "Quantity"],
         rows
     )
 
-
+# ADD SALES
 def add_sale():
     print("\n --- ADD SALE ---")
 
@@ -336,7 +327,7 @@ def add_sale():
     print("Sales recorded successfully!")
     print(f"Total Amount: Rs.{sale.total}")
 
-
+# VIEW SALES
 def view_sales():
 
     show_section("Sales Records")
@@ -346,12 +337,9 @@ def view_sales():
     for sale in sales:
         rows.append([
             sale.product, sale.quantity,
-            f"Rs. {sale.price:.2f}"
+            f"Rs. {sale.price:.2f}",
             f"Rs. {sale.total:.2f}"
         ])
-
-    def show_table(arg1, rows):
-        ...
 
     show_table(
         ["Product", "Quantity", "Unit Price", "Total"],
@@ -374,7 +362,7 @@ def view_dashboard():
     print("=" * 45)
 
     print("\n FARM STATISTICS")
-    print("- * 45")
+    print("- "* 45)
 
     print("Total Crop Records:  ", len(crops))
     print("Total Livestock Records: ", len(livestock))

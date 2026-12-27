@@ -94,3 +94,30 @@ def get_positive_integer(prompt):
         except ValueError:
 
             error_message("Please enter a valid whole number! ")
+
+
+def show_table(headers, row):
+
+    if not row:
+        print("No records found!")
+        return
+
+    print("\n" + "-" * 45)
+
+    # Display headings
+    for header in headers:
+        print(f"{header:<15}", end="")
+
+    print()
+
+    print("-" * 45)
+
+    # Dispaly records
+    for row in row:
+        for value in row:
+            print(f"{str(value):<15}", end="")
+
+        print()
+        
+    print("-" * 45)
+        
