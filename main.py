@@ -200,6 +200,47 @@ def view_crops():
         rows
     )
 
+    # SEARCH CROPS
+
+def search_crop():
+
+    show_section("Search Crop")
+
+    if not crops:
+        print("No crop records available!")
+        return
+
+    search_name = input("Enter crop name to search: ").strip().lower()
+
+    if not search_name:
+        error_message("Search name cannot be empty!")
+        return
+
+    found = []
+
+    for crop in crops:
+
+        if search_name in crop.name.lower():
+
+            found.append([
+                crop.name,
+                crop.category,
+                f"{crop.area:.2f} acres"
+            ])
+
+        if found:
+
+            print("\nCrop records found!")
+
+            show_table(
+                ["Crop Name", "Category", "Area"],
+                found
+            )
+
+        else:
+
+            print("\nNo matching crop found!")
+
 
 # ADDING LIVESTOCK
 def add_livestock():
@@ -398,17 +439,18 @@ def show_menu():
     print("2. View Crops")
     print("3. Add Livestock")
     print("4. View Livestock")
+    print("5. Show Crops")
 
     print("\n INVENTORY & SALES")
-    print("5. Manage Inventory")
-    print("6. View Inventory")
-    print("7. Add Sales")
-    print("8. View Sales")
+    print("6. Manage Inventory")
+    print("7. View Inventory")
+    print("8. Add Sales")
+    print("9. View Sales")
 
     print("\n REPORTS")
-    print("9. View Dashboard")
+    print("10. View Dashboard")
 
-    print("\n 10. Exit")
+    print("\n 0. Exit")
 
     print("-" * 45)
     
@@ -442,23 +484,26 @@ while True:
         view_livestock()
 
     elif choice == '5':
+        search_crop()
+
+    elif choice == '6':
         show_section("Inventory Management")
         manage_inventory()
 
-    elif choice == '6':
+    elif choice == '7':
         view_inventory()
 
-    elif choice == '7':
+    elif choice == '8':
         show_section("Sales Managament")
         add_sale()
 
-    elif choice == '8':
+    elif choice == '9':
             view_sales()
 
-    elif choice == '9':
+    elif choice == '10':
         view_dashboard()
 
-    elif choice == '10':
+    elif choice == '0':
         print("Thank you for using Farm Management System!!")
 
         save_data()

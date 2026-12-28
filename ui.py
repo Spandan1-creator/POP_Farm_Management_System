@@ -17,17 +17,19 @@ def show_menu():
     print("2. View Crops")
     print("3. Add Livestock")
     print("4. View Livestock")
+    print("5. Search Crops")
+
 
     print("\n INVENTORY & SALES")
-    print("5. Manage Inventory")
-    print("6. View Inventory")
-    print("7. Add Sales")
-    print("8. View Sales")
+    print("6. Manage Inventory")
+    print("7. View Inventory")
+    print("8. Add Sales")
+    print("9. View Sales")
 
     print("\n REPORTS")
-    print("9. View Dashboard")
+    print("10. View Dashboard")
 
-    print("10. Exit")
+    print("0. Exit")
 
     print("=" * 50)
 
