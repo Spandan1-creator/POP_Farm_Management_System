@@ -21,7 +21,7 @@ from ui import (
 
 FILE_NAME = "farm_data.json"
 
-CROP_CATEGORIES = ["Cereal", "Vegetable", "Fruit", "Other"]
+CROP_CATEGORIES = ("Cereal", "Vegetable", "Fruit", "Other")
 
 # DATA STRUCTURES
 
