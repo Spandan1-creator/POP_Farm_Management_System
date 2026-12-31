@@ -128,6 +128,7 @@ def load_data():
         crop_names = loaded_names
         livestock = loaded_livestock
         sales = loaded_sales
+        
         inventory = data.get("inventory", {})
 
         print("Data loaded successfully!")
@@ -138,6 +139,9 @@ def load_data():
     except json.JSONDecodeError:
         print("Error decoding JSON data. Starting with empty data.")
 
+    except (KeyError, TypeError, ValueError):
+        print("Invalid data fromat in farm_data.json!")
+        print("Please check your saved data.")
 
 # CROP FUNCTION ADDED
 def add_crop():

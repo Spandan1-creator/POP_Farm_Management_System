@@ -107,6 +107,7 @@ def show_table(headers, row):
     print("\n" + "-" * 45)
 
     # Display headings
+
     for header in headers:
         print(f"{header:<15}", end="")
 
@@ -115,6 +116,7 @@ def show_table(headers, row):
     print("-" * 45)
 
     # Dispaly records
+    
     for row in row:
         for value in row:
             print(f"{str(value):<15}", end="")
